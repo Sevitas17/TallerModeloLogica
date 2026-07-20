@@ -17,17 +17,17 @@ precio_miles = 0.004 * tamaño_m2**2 - 0.2 * tamaño_m2 + 50 + np.random.normal(
 df = pd.DataFrame({'Tamaño': tamaño_m2, 'Precio': precio_miles})
 
 # 1. Utiliza np.polyfit para ajustar un polinomio de grado 2 a los datos.
-coeficientes=np.polyfit(tamaño_m2,precio_miles,2)
+coeficientes=np.polyfit(df["Tamaño"],df["Precio"],2)
 # 2. Crea una función (np.poly1d) con esos coeficientes.
 modelo_polinomico=np.poly1d(coeficientes)
 # 3. Genera una línea de predicción suave (x_pred, y_pred).
-x_pred=np.linspace(min(tamaño_m2),max(precio_miles),100)
+x_pred=np.linspace(min(df["Tamaño"]),max(df["Precio"]),100)
 y_pred=modelo_polinomico(x_pred)
 # 4. Grafica usando go.Scatter para los puntos y go.Scatter para la línea.
 fig = go.Figure()
 # Capa 1: Los datos reales (Dispersos)
 fig.add_trace(go.Scatter(
-    x=tamaño_m2, y=precio_miles, 
+    x=df["Tamaño"], y=df["Precio"], 
     mode='markers', 
     name='Datos Reales (Observaciones)',
     marker=dict(color='blue', size=8, opacity=0.6)
